@@ -1,4 +1,4 @@
-namespace core;
+namespace vision_descriptor_core;
 
 import std;
 

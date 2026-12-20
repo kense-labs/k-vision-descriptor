@@ -1,7 +1,7 @@
 namespace vision_descriptor;
 
 import std;
-import .internal.core;
+import .internal.vision_descriptor_core;
 
 struct BriefDesc {
     ok:       bool = false,
@@ -30,7 +30,7 @@ fn describe_points(img: const i64[:], w: i64, h: i64, cx: i64, cy: i64) -> Brief
     var pop:  i64 = 0;
     for k in 0..8 {
         let nb = img[(cy + drs[k]) * w + (cx + dcs[k])];
-        let b = core::cmp_bit(nb, center, k);
+        let b = vision_descriptor_core::cmp_bit(nb, center, k);
         if b != 0 {
             mask = mask | b;
             pop += 1;

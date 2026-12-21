@@ -10,13 +10,13 @@ struct BriefDesc {
     popcount: i64  = 0,
 }
 
-fn descriptor_diagnostic(rc: i64) -> const u8[:] {
+inline fn descriptor_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid image dimensions (require >=3x3)"; }
     return "keypoint 3x3 patch exceeds image border";
 }
 
-fn describe_points(img: const i64[:], w: i64, h: i64, cx: i64, cy: i64) -> BriefDesc {
+inline fn describe_points(img: const i64[:], w: i64, h: i64, cx: i64, cy: i64) -> BriefDesc {
     if w < 3 || h < 3 || img.len != w * h {
         return BriefDesc { ok: false, rc: 1, .. };
     }
@@ -29,7 +29,8 @@ fn describe_points(img: const i64[:], w: i64, h: i64, cx: i64, cy: i64) -> Brief
     var mask: i64 = 0;
     var pop:  i64 = 0;
     for k in 0..8 {
-        let nb = img[(cy + drs[k]) * w + (cx + dcs[k])];
+        let ni = (cy + drs[k]) * w + (cx + dcs[k]);
+        let nb = if ni >= 0 && ni < img.len { img[ni] } else { 0 };
         let b = vision_descriptor_core::cmp_bit(nb, center, k);
         if b != 0 {
             mask = mask | b;
